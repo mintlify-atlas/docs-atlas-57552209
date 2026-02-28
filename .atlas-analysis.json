@@ -1,0 +1,110 @@
+{
+  "projectType": "general",
+  "projectName": "MangaDownloader",
+  "projectDescription": "A powerful multi-interface tool to automate manga downloads from popular sites and convert them into high-quality PDFs",
+  "theme": "palm",
+  "primaryColor": "#FF6B9D",
+  "lightColor": "#FFB6D9",
+  "darkColor": "#CC567E",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart"]
+          },
+          {
+            "group": "Installation",
+            "pages": [
+              "installation/web-version",
+              "installation/desktop-app",
+              "installation/discord-bot",
+              "installation/docker"
+            ]
+          },
+          {
+            "group": "Usage Guides",
+            "pages": [
+              "guides/web-interface",
+              "guides/desktop-gui",
+              "guides/discord-commands",
+              "guides/supported-sites"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/overview",
+              "architecture/core-module",
+              "architecture/site-handlers",
+              "architecture/extending"
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "security/overview",
+              "security/best-practices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "FastAPI Backend",
+            "pages": [
+              "api/overview",
+              "api/websocket",
+              "api/endpoints"
+            ]
+          },
+          {
+            "group": "Core Module",
+            "pages": [
+              "api/handler",
+              "api/utils",
+              "api/config"
+            ]
+          },
+          {
+            "group": "Site Handlers",
+            "pages": [
+              "api/sites/base",
+              "api/sites/tmo",
+              "api/sites/m440",
+              "api/sites/h2r",
+              "api/sites/hitomi",
+              "api/sites/nhentai",
+              "api/sites/zonatmo"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-interface support (Web, Desktop, Discord Bot)",
+    "Asynchronous concurrent downloads with asyncio and aiohttp",
+    "Smart extraction using Crawl4AI and Playwright",
+    "Support for 6 major manga sites",
+    "Automated PDF generation with img2pdf",
+    "Real-time WebSocket progress updates",
+    "Built-in security protections (SSRF, Path Traversal, CORS)",
+    "Docker deployment ready",
+    "Strategy Pattern for easy site handler extensions"
+  ],
+  "publicApiSurface": [
+    "process_entry(url, log_callback, check_cancel, progress_callback)",
+    "BaseSiteHandler.process(url, log_callback, check_cancel, progress_callback)",
+    "download_and_make_pdf(image_urls, output_name, headers, log_callback, check_cancel, progress_callback)",
+    "create_pdf(image_paths, output_pdf, log_callback)",
+    "clean_filename(text)",
+    "WebSocket /ws endpoint",
+    "GET /pdfs/{filename} endpoint",
+    "Discord command: !descargar <url>"
+  ]
+}
